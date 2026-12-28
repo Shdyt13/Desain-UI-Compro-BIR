@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Proposal Pengembangan Website — Benan Island Resort | Gendigital.id</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --navy: #0B1844;
+      --royal: #1E6BFF;
+      --cyan: #00A8FF;
+      --ink: #1E293B;
+      --body: #334155;
+      --muted: #64748B;
+      --border: #CBD5E1;
+      --border-soft: #E2E8F0;
+      --surface: #F8FAFC;
+      --ice: #EFF6FF;
+      --white: #FFFFFF;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', 'Aptos', 'Segoe UI', Arial, sans-serif;
+      color: var(--ink);
+      background: #E2E8F0;
+      font-size: 10pt;
+      line-height: 1.5;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    h1, h2, h3, h4, .h-font {
+      font-family: 'Montserrat', 'Segoe UI', Arial, sans-serif;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .page {
+      width: 210mm;
+      height: 297mm;
+      background: var(--white);
+      margin: 12mm auto;
+      padding: 20mm 20mm 18mm 20mm;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 12px 36px rgba(11, 24, 68, 0.14);
+      page-break-after: always;
+      break-after: page;
+    }
+    .page:last-child { page-break-after: auto; break-after: auto; }
+
+    @media print {
+      body { background: var(--white); }
+      .page { margin: 0; box-shadow: none; }
+    }
+
+    /* Running Header & Footer */
+    .p-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 3mm;
+      margin-bottom: 6mm;
+      border-bottom: 1.2pt solid var(--royal);
+      font-size: 8pt;
+    }
+    .p-header .brand-l { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--navy); }
+    .p-header .brand-l span { color: var(--royal); font-weight: 600; margin-left: 5px; }
+    .p-header .doc-r { color: var(--muted); }
+
+    .p-footer {
+      margin-top: auto;
+      padding-top: 3mm;
+      border-top: 0.75pt solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8pt;
+      color: var(--muted);
+    }
+    .p-footer .pg-num { font-family: 'Montserrat', sans-serif; font-weight: 700; color: var(--navy); }
+
+    /* Section Headings */
+    .sec-kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--royal);
+      margin-bottom: 2mm;
+    }
+    .sec-title {
+      font-size: 19pt;
+      font-weight: 800;
+      line-height: 1.18;
+      color: var(--navy);
+      margin-bottom: 3mm;
+    }
+    .sec-lead {
+      font-size: 10pt;
+      color: var(--muted);
+      margin-bottom: 6mm;
+      max-width: 162mm;
+      line-height: 1.48;
+    }
+
+    h3.sub-h {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin: 5mm 0 2.5mm;
+    }
+
+    p { margin-bottom: 3mm; color: var(--body); }
+
+    /* Lists */
+    ul.clean-list { list-style: none; display: flex; flex-direction: column; gap: 2.2mm; margin-bottom: 4mm; }
+    ul.clean-list li {
+      padding-left: 4.5mm;
+      position: relative;
+      color: var(--body);
+      font-size: 9.6pt;
+      line-height: 1.46;
+    }
+    ul.clean-list li::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 2.1mm;
+      width: 2mm;
+      height: 2mm;
+      background: var(--royal);
+    }
+    ul.clean-list li strong { color: var(--navy); font-weight: 600; }
+
+    /* Editorial Tables */
+    table.ed-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 4.5mm;
+      font-size: 9pt;
+    }
+    table.ed-table th {
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 8.5pt;
+      text-align: left;
+      padding: 2.8mm 3.2mm;
+      border: 0.5pt solid var(--navy);
+    }
+    table.ed-table td {
+      padding: 2.5mm 3.2mm;
+      border-bottom: 0.5pt solid var(--border);
+      vertical-align: top;
+      color: var(--body);
+      line-height: 1.42;
+    }
+    table.ed-table tbody tr:nth-child(even) td { background: var(--surface); }
+    table.ed-table td.col-key { font-weight: 600; color: var(--navy); }
+    table.ed-table tr.total-row td {
+      background: var(--ice);
+      font-weight: 700;
+      color: var(--navy);
+      border-top: 1.2pt solid var(--navy);
+      border-bottom: 1.2pt solid var(--navy);
+    }
+
+    /* Editorial Note / Callout */
+    .note-box {
+      background: var(--surface);
+      border-left: 3pt solid var(--royal);
+      border-top: 0.5pt solid var(--border-soft);
+      border-right: 0.5pt solid var(--border-soft);
+      border-bottom: 0.5pt solid var(--border-soft);
+      padding: 3.5mm 4.5mm;
+      margin: 3mm 0 4mm;
+    }
+    .note-box.navy-accent { border-left-color: var(--navy); background: var(--ice); }
+    .note-box .note-title {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1.2mm;
+    }
+    .note-box p { font-size: 9pt; margin-bottom: 0; line-height: 1.45; }
+
+    /* Two-column editorial grid */
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6mm; }
+    .grid-2-asym { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 7mm; align-items: start; }
+
+    /* ==================== COVER PAGE ==================== */
+    .cover-page { padding: 20mm; justify-content: space-between; }
+    .cover-top { display: flex; justify-content: space-between; align-items: center; }
+    .cover-logo { height: 11.5mm; width: auto; }
+    .cover-tag {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8pt;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--royal);
+      text-transform: uppercase;
+    }
+    .cover-hero-block {
+      border-left: 4pt solid var(--royal);
+      padding-left: 7mm;
+      margin: 10mm 0 7mm;
+    }
+    .cover-eyebrow {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--royal);
+      margin-bottom: 3mm;
+    }
+    .cover-title {
+      font-size: 29pt;
+      font-weight: 800;
+      line-height: 1.12;
+      color: var(--navy);
+      margin-bottom: 3.5mm;
+    }
+    .cover-subtitle {
+      font-size: 13pt;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+    .cover-photo {
+      width: 100%;
+      height: 78mm;
+      object-fit: cover;
+      border: 0.75pt solid var(--border);
+      margin-bottom: 7mm;
+    }
+    .cover-meta {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1.5pt solid var(--navy);
+      border-bottom: 1pt solid var(--border);
+    }
+    .cover-meta td {
+      padding: 2.8mm 2mm;
+      border-bottom: 0.5pt solid var(--border-soft);
+      font-size: 9.2pt;
+    }
+    .cover-meta td:first-child {
+      width: 48mm;
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 8.5pt;
+      color: var(--navy);
+    }
+    .cover-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 8.5pt;
+      color: var(--muted);
+      padding-top: 3mm;
+    }
+
+    /* Journey Flow */
+    .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 3.5mm;
+      margin: 3mm 0 4mm;
+    }
+    .j-card {
+      border: 0.75pt solid var(--border);
+      background: var(--surface);
+      padding: 3.2mm 3.5mm;
+      border-top: 2.5pt solid var(--navy);
+    }
+    .j-card .j-num {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 8pt;
+      font-weight: 800;
+      color: var(--royal);
+      margin-bottom: 1mm;
+    }
+    .j-card .j-name {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 1.2mm;
+    }
+    .j-card p { font-size: 8.4pt; margin-bottom: 0; line-height: 1.38; color: var(--body); }
+
+    /* Screenshot Frame */
+    .shot-frame {
+      border: 0.75pt solid var(--border);
+      background: var(--white);
+      padding: 1.5mm;
+      margin-bottom: 1.2mm;
+      text-align: center;
+    }
+    .shot-frame img { width: auto; max-width: 100%; max-height: 72mm; height: auto; display: inline-block; }
+    .shot-cap {
+      font-size: 8pt;
+      font-style: italic;
+      color: var(--muted);
+      text-align: center;
+      margin-bottom: 3.5mm;
+    }
+
+    /* QR Banner */
+    .qr-box {
+      display: grid;
+      grid-template-columns: 24mm 1fr;
+      gap: 4.5mm;
+      align-items: center;
+      border: 0.75pt solid var(--border);
+      background: var(--ice);
+      padding: 3mm 4mm;
+      margin-bottom: 4.5mm;
+    }
+    .qr-box img { width: 22mm; height: 22mm; background: var(--white); padding: 1mm; border: 0.5pt solid var(--border); }
+
+    /* Signature Box */
+    .sig-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6mm;
+      margin-top: 5mm;
+    }
+    .sig-card {
+      border: 0.75pt solid var(--border);
+      padding: 4mm 4.5mm;
+    }
+    .sig-head {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 9pt;
+      font-weight: 700;
+      color: var(--navy);
+      border-bottom: 0.5pt solid var(--border-soft);
+      padding-bottom: 2mm;
+      margin-bottom: 16mm;
+    }
+    .sig-meta { font-size: 8.8pt; color: var(--body); line-height: 1.55; }
+  </style>
+</head>
+<body>
+
+  <!-- ==================== HALAMAN 01 — SAMPUL ==================== -->
+  <section class="page cover-page">
+    <div class="cover-top">
+      <img src="assets/logo/gendigital-horizontal-light_transparant.png" alt="Logo Gendigital.id" class="cover-logo" />
+      <div class="cover-tag">Proposal Kerja Sama • 2026</div>
+    </div>
+
+    <div>
+      <div class="cover-hero-block">
+        <div class="cover-eyebrow">Penawaran Pengembangan Website</div>
+        <h1 class="cover-title">Website Company Profile<br />Benan Island Resort</h1>
+        <p class="cover-subtitle">Rancangan situs resmi untuk penyajian informasi akomodasi, panduan akses pulau, dan komunikasi reservasi langsung via WhatsApp.</p>
+      </div>
+
+      <img src="assets/images/cover_resort.jpg" alt="Visual Referensi Resor Tropis" class="cover-photo" />
+
+      <table class="cover-meta">
+        <tr><td>Ditujukan Kepada</td><td>Manajemen Benan Island Resort</td></tr>
+        <tr><td>Diajukan Oleh</td><td><strong>Gendigital.id</strong> — Solusi Aplikasi Digital (https://gendigital.my.id)</td></tr>
+        <tr><td>Preview Desain Awal</td><td>https://shdyt13.github.io/Desain-UI-Compro-BIR/</td></tr>
+        <tr><td>Nomor &amp; Tanggal</td><td>GD/PROP/BIR/2026/001 &nbsp;•&nbsp; 29 Desember 2026</td></tr>
+      </table>
+    </div>
+
+    <div class="cover-bottom">
+      <span>Dokumen Penawaran Resmi • Bersifat Rahasia</span>
+      <span style="color:var(--navy);font-weight:600;">Building Digital Presence, Creating Business Opportunities.</span>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN 02 — RINGKASAN PENAWARAN ==================== -->
+  <section class="page">
+    <div class="p-header">
+      <div class="brand-l">Gendigital.id <span>| SOLUSI APLIKASI DIGITAL</span></div>
+      <div class="doc-r">Proposal Website Company Profile — Benan Island Resort</div>
+    </div>
+
+    <div class="sec-kicker">01 • Ringkasan Penawaran</div>
+    <h2 class="sec-title">Gambaran Proyek &amp; Nilai Awal yang Sudah Disiapkan</h2>
+    <p class="sec-lead">Penawaran ini disusun untuk membantu Benan Island Resort memiliki website resmi yang rapi, mudah dibaca dari ponsel, dan langsung mengarahkan calon tamu ke admin reservasi.</p>
+
+    <div class="grid-2-asym">
+      <div>
+        <h3 class="sub-h" style="margin-top:0;">Tujuan Pengembangan</h3>
+        <p>Calon tamu yang merencanakan perjalanan ke destinasi pulau biasanya membutuhkan informasi konkret sebelum menghubungi pengelola: pilihan kamar, kapasitas tamu, fasilitas, aktivitas laut, serta cara menuju pulau. Ketika informasi tersebut tersusun dalam satu website resmi, calon tamu lebih mudah memahami penawaran resort tanpa harus menelusuri banyak unggahan media sosial.</p>
+        <p>Pada tahap awal, Gendigital.id mengusulkan format <strong>Website Company Profile (WhatsApp-First)</strong>. Seluruh tombol tanya kamar, paket aktivitas, dan formulir rencana kunjungan diarahkan langsung ke <strong>WhatsApp Direct Messaging (tautan wa.me)</strong> milik admin resort. Pendekatan ini menjaga operasional tetap sederhana tanpa memerlukan sistem transaksi yang rumit di awal.</p>
+
+        <h3 class="sub-h">Preview Desain Sudah Tersedia</h3>
+        <p>Sebagai bentuk kesiapan kerja, Gendigital.id telah menyusun <strong>preview desain awal interaktif</strong> yang dapat dibuka langsung melalui tautan demo maupun QR Code pada halaman 5. Preview tersebut masih berstatus rancangan visual awal—bukan produk final—dan akan disesuaikan penuh setelah menerima foto asli, daftar tarif resmi, jadwal kapal, serta masukan manajemen Benan Island Resort.</p>
+      </div>
+
+      <div>
+        <div class="note-box navy-accent" style="margin-top:0;">
+          <div class="note-title">Ringkasan Cepat Penawaran</div>
+          <p style="margin-bottom:2.5mm;"><strong>Klien:</strong> Benan Island Resort</p>
+          <p style="margin-bottom:2.5mm;"><strong>Produk:</strong> Website Company Profile Resmi (Desktop &amp; Mobile)</p>
+          <p style="margin-bottom:2.5mm;"><strong>Alur Reservasi:</strong> WhatsApp Direct Messaging (wa.me)</p>
+          <p style="margin-bottom:2.5mm;"><strong>Status Saat Ini:</strong> Preview Desain Awal Siap Ditinjau</p>
+          <p style="margin-bottom:2.5mm;"><strong>Estimasi Waktu:</strong> 14 Hari Kerja (± 3 Minggu)</p>
+          <p style="margin-bottom:2.5mm;"><strong>Nilai Investasi:</strong> Rp 6.000.000 (Paket Fase Awal)</p>
+          <p><strong>Hasil Akhir:</strong> Website aktif di domain resmi, kode sumber (source code), &amp; panduan singkat.</p>
+        </div>
+
+        <div class="note-box">
+          <div class="note-title">Hal yang Perlu Dikonfirmasi Klien</div>
+          <p>Seluruh teks contoh, tarif indikatif, dan jadwal kapal pada preview saat ini hanyalah simulasi tata letak. Data operasional resmi akan dikonfirmasi bersama pihak Benan Island Resort pada tahap awal pengerjaan.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="p-footer">
+      <span>Gendigital.id • https://gendigital.my.id</span>
+      <span class="pg-num">Halaman 2 dari 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN 03 — KEBUTUHAN RESORT & ALUR CALON TAMU ==================== -->
+  <section class="page">
+    <div class="p-header">
+      <div class="brand-l">Gendigital.id <span>| SOLUSI APLIKASI DIGITAL</span></div>
+      <div class="doc-r">Proposal Website Company Profile — Benan Island Resort</div>
+    </div>
+
+    <div class="sec-kicker">02 • Analisis Kebutuhan Klien</div>
+    <h2 class="sec-title">Kebutuhan Informasi Benan Island Resort &amp; Alur Tamu</h2>
+    <p class="sec-lead">Setiap bagian website dirancang berdasarkan kebutuhan komunikasi yang umum dihadapi pengelola resort pulau dalam melayani calon wisatawan.</p>
+
+    <h3 class="sub-h" style="margin-top:0;">Enam Kebutuhan Utama yang Dijawab Website</h3>
+    <ul class="clean-list">
+      <li><strong>Penyajian Akomodasi yang Jelas:</strong> Menampilkan tipe vila atau kamar, kapasitas tamu, fasilitas pokok, dan tarif indikatif Rupiah (atau opsi <em>Cek tarif via WhatsApp</em> jika harga berubah mengikuti musim).</li>
+      <li><strong>Dokumentasi Visual Suasana Resort:</strong> Menyediakan ruang foto dan pratinjau video yang tertata rapi untuk memperlihatkan kondisi kamar, pantai, dermaga, serta aktivitas laut.</li>
+      <li><strong>Panduan Akses menuju Pulau Benan:</strong> Memuat informasi pelabuhan keberangkatan, estimasi jadwal kapal, opsi charter boat privat, dan kebijakan cuaca agar calon tamu tidak bingung merencanakan perjalanan.</li>
+      <li><strong>Efisiensi Komunikasi Admin:</strong> Menjawab pertanyaan dasar melalui halaman panduan akses dan FAQ sehingga admin dapat lebih fokus menangani konfirmasi ketersediaan dan pemesanan.</li>
+      <li><strong>Jalur Reservasi Cepat via WhatsApp:</strong> Menghubungkan form rencana kunjungan dan setiap kartu kamar langsung ke pesan WhatsApp terformat.</li>
+      <li><strong>Pusat Informasi Resmi:</strong> Memberikan satu tautan resmi yang mudah dibagikan melalui bio Instagram, TikTok, pesan WhatsApp, maupun penawaran kepada rombongan perusahaan dan agen perjalanan.</li>
+    </ul>
+
+    <h3 class="sub-h">Alur Perjalanan Calon Tamu di Website</h3>
+    <div class="journey-grid">
+      <div class="j-card"><div class="j-num">TAHAP 01</div><div class="j-name">Menemukan Resort</div><p>Calon tamu mengenal resort dari media sosial, pencarian Google, atau rekomendasi rekan.</p></div>
+      <div class="j-card"><div class="j-num">TAHAP 02</div><div class="j-name">Membuka Website</div><p>Tautan dibuka lewat ponsel atau laptop; pengunjung langsung melihat gambaran utama resort.</p></div>
+      <div class="j-card"><div class="j-num">TAHAP 03</div><div class="j-name">Melihat Kamar &amp; Aktivitas</div><p>Pengunjung membandingkan tipe akomodasi, kapasitas, fasilitas, dan aktivitas bahari.</p></div>
+      <div class="j-card"><div class="j-num">TAHAP 04</div><div class="j-name">Memeriksa Akses &amp; FAQ</div><p>Calon tamu mengecek rute pelabuhan, estimasi jadwal kapal, boat privat, dan syarat dasar.</p></div>
+      <div class="j-card"><div class="j-num">TAHAP 05</div><div class="j-name">Menghubungi Admin WA</div><p>Pengunjung mengisi form singkat atau menekan tombol WhatsApp pada kamar/paket pilihan.</p></div>
+      <div class="j-card"><div class="j-num">TAHAP 06</div><div class="j-name">Konfirmasi Reservasi</div><p>Admin menerima detail rencana kunjungan yang sudah rapi lalu mengonfirmasi ketersediaan.</p></div>
+    </div>
+
+    <div class="note-box">
+      <div class="note-title">Catatan Validasi Data Operasional</div>
+      <p>Gendigital.id tidak mengasumsikan kondisi internal maupun data kunjungan Benan Island Resort. Daftar tipe kamar final, fasilitas aktual, rute pelabuhan resmi, jam kapal, dan alur kerja admin akan dikonfirmasi bersama pihak resort sebelum masuk tahap pengisian konten.</p>
+    </div>
+
+    <div class="p-footer">
+      <span>Gendigital.id • https://gendigital.my.id</span>
+      <span class="pg-num">Halaman 3 dari 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN 04 — DAMPAK OPERASIONAL & INDIKATOR ==================== -->
+  <section class="page">
+    <div class="p-header">
+      <div class="brand-l">Gendigital.id <span>| SOLUSI APLIKASI DIGITAL</span></div>
+      <div class="doc-r">Proposal Website Company Profile — Benan Island Resort</div>
+    </div>
+
+    <div class="sec-kicker">03 • Manfaat &amp; Evaluasi</div>
+    <h2 class="sec-title">Hubungan Fitur Website dengan Dampak Operasional</h2>
+    <p class="sec-lead">Tabel berikut merangkum keterkaitan antara fungsi website yang dibangun, potensi manfaat bagi operasional resort, serta indikator yang dapat dipantau manajemen.</p>
+
+    <table class="ed-table">
+      <thead>
+        <tr>
+          <th style="width:19%;">Fungsi Website</th>
+          <th style="width:27%;">Penerapan Konkret</th>
+          <th style="width:28%;">Potensi Manfaat bagi Resort</th>
+          <th style="width:26%;">Indikator yang Dapat Dipantau</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td class="col-key">Identitas Resmi</td>
+          <td>Alamat domain sendiri dengan tampilan yang selaras dengan nuansa pulau tropis.</td>
+          <td>Membangun kesan rapi dan meyakinkan bagi tamu keluarga maupun korporat.</td>
+          <td>Tersedianya satu tautan resmi yang digunakan di seluruh materi promosi.</td>
+        </tr>
+        <tr>
+          <td class="col-key">Pusat Informasi</td>
+          <td>Halaman terstruktur untuk kamar, fasilitas, panduan pelabuhan, jadwal kapal, dan FAQ.</td>
+          <td>Mengurangi pertanyaan dasar yang berulang ke admin reservasi.</td>
+          <td>Berkurangnya chat pertanyaan umum (rute/fasilitas) sebelum tanya harga.</td>
+        </tr>
+        <tr>
+          <td class="col-key">Galeri Visual</td>
+          <td>Foto kamar seragam, galeri fasilitas terfilter, dan area pratinjau video.</td>
+          <td>Membantu calon tamu memahami kondisi asli resort secara visual.</td>
+          <td>Keterbacaan katalog kamar dan kelengkapan materi visual saat dibagikan.</td>
+        </tr>
+        <tr>
+          <td class="col-key">Saluran Pemasaran</td>
+          <td>Halaman tujuan untuk tautan bio media sosial, brosur digital, dan penawaran grup.</td>
+          <td>Mempermudah tim pemasaran maupun agen perjalanan menjelaskan profil resort.</td>
+          <td>Jumlah kunjungan dari tautan media sosial atau kampanye promosi.</td>
+        </tr>
+        <tr>
+          <td class="col-key">Akses Reservasi WA</td>
+          <td>Form cepat di halaman utama &amp; tombol WhatsApp di tiap kamar dan paket.</td>
+          <td>Mempercepat proses bertanya karena pesan tamu sudah berisi tanggal &amp; tipe kamar.</td>
+          <td>Jumlah pesan WhatsApp masuk dengan format pertanyaan dari website.</td>
+        </tr>
+        <tr>
+          <td class="col-key">Keterbacaan Pencarian</td>
+          <td>Struktur judul halaman rapi, deskripsi meta, dan pengaturan Basic SEO.</td>
+          <td>Membantu website resmi muncul ketika orang mencari nama Benan Island Resort di Google.</td>
+          <td>Terindeksnya alamat website resmi pada hasil pencarian Google.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="note-box navy-accent">
+      <div class="note-title">Batasan Ekspektasi Secara Objektif</div>
+      <p>Seluruh poin di atas merupakan potensi manfaat operasional dan pemasaran dari website yang dikelola dengan baik, bukan jaminan kenaikan jumlah reservasi atau pendapatan tertentu. Hasil bisnis tetap dipengaruhi oleh kualitas layanan di lapangan, ketepatan harga, aktivitas promosi, musim liburan, dan kecepatan balasan admin.</p>
+    </div>
+
+    <div class="p-footer">
+      <span>Gendigital.id • https://gendigital.my.id</span>
+      <span class="pg-num">Halaman 4 dari 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN 05 — BUKTI DESAIN AWAL (1/2) ==================== -->
+  <section class="page">
+    <div class="p-header">
+      <div class="brand-l">Gendigital.id <span>| SOLUSI APLIKASI DIGITAL</span></div>
+      <div class="doc-r">Proposal Website Company Profile — Benan Island Resort</div>
+    </div>
+
+    <div class="sec-kicker">04 • Bukti Desain Awal (1/2)</div>
+    <h2 class="sec-title">Preview Website: Halaman Utama &amp; Katalog Akomodasi</h2>
+
+    <div class="qr-box">
+      <img src="assets/images/qr_demo_website.png" alt="QR Code Preview Website" />
+      <div>
+        <div class="h-font" style="font-size:9.5pt;font-weight:700;color:var(--navy);margin-bottom:1mm;">Tinjau Preview Interaktif Langsung di Perangkat Anda</div>
+        <div style="font-size:9pt;font-weight:700;color:var(--royal);margin-bottom:1mm;">https://shdyt13.github.io/Desain-UI-Compro-BIR/</div>
+        <div style="font-size:8.4pt;color:var(--body);line-height:1.4;">Preview ini dibuat oleh Gendigital.id sebagai acuan diskusi tampilan. Seluruh foto referensi, angka tarif, dan jadwal pada preview akan diganti dengan data resmi Benan Island Resort setelah kerja sama disetujui.</div>
+      </div>
+    </div>
+
+    <div class="shot-frame"><img src="assets/screenshots/live_01_hero.png" alt="Preview Halaman Utama dan Form WhatsApp" /></div>
+    <div class="shot-cap">Gambar 1. Preview halaman utama: navigasi bersih tanpa login/keranjang, banner resort, dan form cepat WhatsApp Direct Messaging.</div>
+
+    <div class="shot-frame"><img src="assets/screenshots/live_02_akomodasi.png" alt="Preview Katalog Akomodasi" /></div>
+    <div class="shot-cap" style="margin-bottom:0;">Gambar 2. Preview katalog akomodasi: kapasitas tamu, fasilitas utama, tarif indikatif Rupiah (atau Cek tarif via WA), dan tombol Tanya Kamar Ini.</div>
+
+    <div class="p-footer">
+      <span>Gendigital.id • https://gendigital.my.id</span>
+      <span class="pg-num">Halaman 5 dari 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN 06 — BUKTI DESAIN AWAL (2/2) ==================== -->
+  <section class="page">
+    <div class="p-header">
+      <div class="brand-l">Gendigital.id <span>| SOLUSI APLIKASI DIGITAL</span></div>
+      <div class="doc-r">Proposal Website Company Profile — Benan Island Resort</div>
+    </div>
+
+    <div class="sec-kicker">04 • Bukti Desain Awal (2/2)</div>
+    <h2 class="sec-title">Preview Website: Fasilitas, Panduan Akses &amp; Mobile</h2>
+    <p class="sec-lead" style="margin-bottom:4mm;">Tangkapan layar aktual bagian filter fasilitas dan panduan akses pelabuhan yang dirancang agar mudah dipindai calon tamu.</p>
+
+    <div class="shot-frame"><img src="assets/screenshots/live_03_fasilitas.png" alt="Preview Fasilitas dan Filter Kategori" style="max-height:66mm;" /></div>
+    <div class="shot-cap">Gambar 3. Galeri aktivitas dan fasilitas dengan filter kategori aktif serta tombol singkat Tanya Paket ke WA pada setiap kartu.</div>
+
+    <div class="shot-frame"><img src="assets/screenshots/live_04_akses_faq.png" alt="Preview Panduan Akses Pelabuhan dan FAQ" style="max-height:66mm;" /></div>
+    <div class="shot-cap">Gambar 4. Bagian Panduan Akses (rute pelabuhan, estimasi jadwal kapal, boat privat, kebijakan cuaca) dan FAQ interaktif.</div>
+
+    <div class="note-box" style="margin-top:2mm;">
+      <div class="note-title">Penyesuaian Tampilan Ponsel (Mobile)</div>
+      <p>Saat dibuka melalui ponsel, susunan kartu otomatis menyesuaikan menjadi 1 kolom yang mudah digulir, menu berubah menjadi tombol navigasi ringkas, dan tidak menggunakan bottom bar checkout. Sebagai gantinya, tersedia satu tombol melayang WhatsApp kecil di pojok kanan bawah agar pengunjung dapat langsung menghubungi admin kapan saja.</p>
+    </div>
+
+    <div class="p-footer">
+      <span>Gendigital.id • https://gendigital.my.id</span>
+      <span class="pg-num">Halaman 6 dari 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN 07 — RUANG LINGKUP & BATASAN ==================== -->
+  <section class="page">
+    <div class="p-header">
+      <div class="brand-l">Gendigital.id <span>| SOLUSI APLIKASI DIGITAL</span></div>
+      <div class="doc-r">Proposal Website Company Profile — Benan Island Resort</div>
+    </div>
+
+    <div class="sec-kicker">05 • Ruang Lingkup &amp; Hasil Pekerjaan</div>
+    <h2 class="sec-title">Cakupan Pekerjaan Fase Awal &amp; Batasan</h2>
+    <p class="sec-lead">Rincian hasil kerja yang termasuk dalam penawaran ini beserta hal-hal yang belum termasuk agar ruang lingkup proyek disepakati sejak awal.</p>
+
+    <table class="ed-table">
+      <thead>
+        <tr>
+          <th style="width:7%;">No.</th>
+          <th style="width:28%;">Komponen / Deliverable</th>
+          <th style="width:65%;">Cakupan Pekerjaan yang Diterima Klien</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>1</td><td class="col-key">Website Company Profile</td><td>Halaman profil resmi meliputi Beranda, Tentang Resort, Katalog Akomodasi, Aktivitas &amp; Fasilitas, Galeri/Video, Panduan Akses &amp; FAQ, serta Kontak.</td></tr>
+        <tr><td>2</td><td class="col-key">Responsive Design</td><td>Penyesuaian tampilan dan navigasi untuk layar laptop/desktop (landscape) maupun smartphone (portrait).</td></tr>
+        <tr><td>3</td><td class="col-key">WhatsApp Direct Messaging</td><td>Integrasi tautan resmi wa.me dengan format pesan otomatis pada form hero, kartu kamar, kartu paket aktivitas, dan tombol melayang.</td></tr>
+        <tr><td>4</td><td class="col-key">Basic SEO</td><td>Pengaturan judul halaman, deskripsi meta, struktur heading semantik, dan pratinjau tautan media sosial (Open Graph).</td></tr>
+        <tr><td>5</td><td class="col-key">Domain Configuration</td><td>Penghubungan nama domain resmi Benan Island Resort ke server hosting serta pengaktifan koneksi aman HTTPS/SSL.</td></tr>
+        <tr><td>6</td><td class="col-key">Deployment</td><td>Peluncuran website versi produksi hingga aktif dan dapat diakses publik melalui domain resmi.</td></tr>
+        <tr><td>7</td><td class="col-key">Testing &amp; Handover</td><td>Pengujian tampilan, kecepatan muat, dan seluruh tautan WhatsApp di desktop &amp; ponsel sebelum serah terima resmi.</td></tr>
+        <tr><td>8</td><td class="col-key">Source Code Handover</td><td>Penyerahan berkas kode sumber (source code) website produksi kepada pihak Benan Island Resort sesuai kesepakatan.</td></tr>
+        <tr><td>9</td><td class="col-key">Documentation</td><td>Panduan tertulis singkat mengenai struktur berkas, data akses hosting/domain, dan cara pembaruan konten dasar.</td></tr>
+      </tbody>
+    </table>
+
+    <div class="note-box navy-accent">
+      <div class="note-title">Di Luar Ruang Lingkup Fase Awal (Out of Scope)</div>
+      <p>Untuk menjaga fokus dan kejelasan biaya, penawaran ini <strong>tidak mencakup</strong>: sistem login tamu, keranjang belanja, penerbitan e-ticket, sistem booking berbasis database, kalender ketersediaan kamar real-time, integrasi payment gateway, panel CMS admin, pemotretan/produksi video lapangan, serta pengelolaan iklan berbayar. Fitur tersebut tersedia sebagai opsi fase lanjutan (Halaman 10).</p>
+    </div>
+
+    <div class="p-footer">
+      <span>Gendigital.id • https://gendigital.my.id</span>
+      <span class="pg-num">Halaman 7 dari 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN 08 — PENDEKATAN TEKNIS & TIMELINE ==================== -->
+  <section class="page">
+    <div class="p-header">
+      <div class="brand-l">Gendigital.id <span>| SOLUSI APLIKASI DIGITAL</span></div>
+      <div class="doc-r">Proposal Website Company Profile — Benan Island Resort</div>
+    </div>
+
+    <div class="sec-kicker">06 • Teknis &amp; Linimasa</div>
+    <h2 class="sec-title">Standar Teknis &amp; Tahapan Pengerjaan</h2>
+
+    <div class="grid-2" style="margin-bottom:4mm;">
+      <div class="note-box" style="margin:0;">
+        <div class="note-title">Standar Implementasi Produksi</div>
+        <p>• <strong>Ringan di Jaringan Seluler:</strong> Foto dikompresi agar tetap tajam namun cepat dibuka di ponsel.<br />
+        • <strong>Keamanan Dasar:</strong> Koneksi terenkripsi HTTPS/SSL aktif pada domain resmi.<br />
+        • <strong>WhatsApp Direct Messaging:</strong> Menggunakan tautan wa.me resmi tanpa biaya langganan pihak ketiga.</p>
+      </div>
+      <div class="note-box navy-accent" style="margin:0;">
+        <div class="note-title">Preview Desain vs Website Final</div>
+        <p>• <strong>Preview (Saat Ini):</strong> Tautan demo di GitHub Pages berisi simulasi tata letak &amp; teks contoh.<br />
+        • <strong>Website Final:</strong> Berjalan di domain resmi Benan Island Resort menggunakan foto asli, tarif resmi, jadwal kapal aktual, dan nomor WhatsApp admin.</p>
+      </div>
+    </div>
+
+    <h3 class="sub-h">Tahapan Pengerjaan Proyek</h3>
+    <table class="ed-table">
+      <thead>
+        <tr>
+          <th style="width:9%;">Tahap</th>
+          <th style="width:25%;">Fase</th>
+          <th style="width:48%;">Aktivitas Utama</th>
+          <th style="width:18%;">Estimasi Durasi</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td>01</td><td class="col-key">Konfirmasi Kebutuhan</td><td>Penyelarasan menu, pengumpulan foto/video asli, daftar kamar, tarif resmi, jadwal kapal, dan nomor WA admin.</td><td>2 Hari Kerja</td></tr>
+        <tr><td>02</td><td class="col-key">Finalisasi Desain</td><td>Penyesuaian akhir tata letak desktop &amp; mobile berdasarkan masukan manajemen hingga persetujuan desain.</td><td>2 Hari Kerja</td></tr>
+        <tr><td>03</td><td class="col-key">Pengembangan Web</td><td>Pembuatan kode produksi responsif, integrasi form WhatsApp Direct Messaging, filter fasilitas, dan FAQ.</td><td>5 Hari Kerja</td></tr>
+        <tr><td>04</td><td class="col-key">Integrasi Konten</td><td>Pengisian seluruh teks resmi, tarif, panduan akses, peta lokasi, dan optimasi gambar asli resort.</td><td>2 Hari Kerja</td></tr>
+        <tr><td>05</td><td class="col-key">Pengujian &amp; SEO Dasar</td><td>Uji lintas perangkat (HP &amp; Laptop), uji tautan WA, pengecekan kecepatan, dan pengaturan Basic SEO.</td><td>2 Hari Kerja</td></tr>
+        <tr><td>06</td><td class="col-key">Peluncuran &amp; Serah Terima</td><td>Konfigurasi domain/SSL, peluncuran website publik, serah terima source code, dan panduan penggunaan.</td><td>1 Hari Kerja</td></tr>
+      </tbody>
+    </table>
+
+    <p style="font-size:9pt;color:var(--muted);"><strong>Estimasi Total Waktu:</strong> 14 Hari Kerja (± 3 Minggu), terhitung sejak penawaran disetujui dan materi konten resmi utama diterima dari pihak Benan Island Resort.</p>
+
+    <div class="p-footer">
+      <span>Gendigital.id • https://gendigital.my.id</span>
+      <span class="pg-num">Halaman 8 dari 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN 09 — INVESTASI & KETENTUAN KOMERSIAL ==================== -->
+  <section class="page">
+    <div class="p-header">
+      <div class="brand-l">Gendigital.id <span>| SOLUSI APLIKASI DIGITAL</span></div>
+      <div class="doc-r">Proposal Website Company Profile — Benan Island Resort</div>
+    </div>
+
+    <div class="sec-kicker">07 • Penawaran Komersial</div>
+    <h2 class="sec-title">Rincian Investasi &amp; Ketentuan Kerja Sama</h2>
+    <p class="sec-lead" style="margin-bottom:4mm;">Rincian komponen biaya pengembangan Website Company Profile (Fase Awal) beserta ketentuan kerja sama yang transparan.</p>
+
+    <table class="ed-table" style="font-size:8.4pt;margin-bottom:3mm;">
+      <thead>
+        <tr>
+          <th style="width:7%;padding:2mm 2.8mm;">No.</th>
+          <th style="width:27%;padding:2mm 2.8mm;">Komponen Biaya</th>
+          <th style="width:45%;padding:2mm 2.8mm;">Keterangan</th>
+          <th style="width:21%;padding:2mm 2.8mm;">Estimasi Biaya</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:1.8mm 2.8mm;">1</td><td class="col-key" style="padding:1.8mm 2.8mm;">Website Design</td><td style="padding:1.8mm 2.8mm;">Finalisasi desain tampilan Desktop &amp; Mobile berdasarkan preview awal.</td><td style="padding:1.8mm 2.8mm;">Rp 1.500.000</td></tr>
+        <tr><td style="padding:1.8mm 2.8mm;">2</td><td class="col-key" style="padding:1.8mm 2.8mm;">Website Development</td><td style="padding:1.8mm 2.8mm;">Pengembangan website produksi responsif &amp; integrasi WhatsApp Direct Messaging.</td><td style="padding:1.8mm 2.8mm;">Rp 2.500.000</td></tr>
+        <tr><td style="padding:1.8mm 2.8mm;">3</td><td class="col-key" style="padding:1.8mm 2.8mm;">Content Integration</td><td style="padding:1.8mm 2.8mm;">Pengisian konten resmi Benan Island Resort &amp; optimasi gambar.</td><td style="padding:1.8mm 2.8mm;">Rp 750.000</td></tr>
+        <tr><td style="padding:1.8mm 2.8mm;">4</td><td class="col-key" style="padding:1.8mm 2.8mm;">Responsive &amp; Basic SEO</td><td style="padding:1.8mm 2.8mm;">Pengujian lintas layar dan pengaturan dasar mesin pencari.</td><td style="padding:1.8mm 2.8mm;">Rp 500.000</td></tr>
+        <tr><td style="padding:1.8mm 2.8mm;">5</td><td class="col-key" style="padding:1.8mm 2.8mm;">Testing &amp; Deployment</td><td style="padding:1.8mm 2.8mm;">Uji akhir, konfigurasi domain/SSL, peluncuran, &amp; serah terima source code.</td><td style="padding:1.8mm 2.8mm;">Rp 750.000</td></tr>
+        <tr><td style="padding:1.8mm 2.8mm;">6</td><td class="col-key" style="padding:1.8mm 2.8mm;">Maintenance (Opsional)</td><td style="padding:1.8mm 2.8mm;">Dukungan teknis &amp; pembaruan konten rutin pasca masa garansi.</td><td style="padding:1.8mm 2.8mm;">Rp 350.000 / bln</td></tr>
+        <tr class="total-row"><td style="padding:2mm 2.8mm;"></td><td style="padding:2mm 2.8mm;">TOTAL INVESTASI</td><td style="padding:2mm 2.8mm;">Total biaya pengembangan Website Company Profile (Komponen 1–5)</td><td style="padding:2mm 2.8mm;">Rp 6.000.000</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-h" style="margin:2.5mm 0 2mm;">Ketentuan Komersial &amp; Kerja Sama</h3>
+    <table class="ed-table" style="font-size:8.2pt;margin-bottom:0;">
+      <tbody>
+        <tr><td class="col-key" style="width:28%;padding:1.6mm 2.8mm;">Harga &amp; Pajak</td><td style="padding:1.6mm 2.8mm;">Rp 6.000.000 — harga netto (belum termasuk PPN apabila diperlukan faktur pajak).</td></tr>
+        <tr><td class="col-key" style="padding:1.6mm 2.8mm;">Domain</td><td style="padding:1.6mm 2.8mm;">Termasuk registrasi/konfigurasi domain (.com / .id) tahun ke-1, atau menggunakan domain milik resort.</td></tr>
+        <tr><td class="col-key" style="padding:1.6mm 2.8mm;">Hosting</td><td style="padding:1.6mm 2.8mm;">Termasuk konfigurasi Edge Hosting tahun ke-1 (cepat, stabil, &amp; sertifikat keamanan SSL aktif).</td></tr>
+        <tr><td class="col-key" style="padding:1.6mm 2.8mm;">Maintenance</td><td style="padding:1.6mm 2.8mm;">Termasuk dukungan minor 1 bulan pertama; selanjutnya opsional Rp 350.000 / bulan sesuai kebutuhan.</td></tr>
+        <tr><td class="col-key" style="padding:1.6mm 2.8mm;">Revisi</td><td style="padding:1.6mm 2.8mm;">Maksimal 2 kali revisi minor pada tahap finalisasi desain dan 2 kali pada tahap integrasi konten.</td></tr>
+        <tr><td class="col-key" style="padding:1.6mm 2.8mm;">Garansi Teknis</td><td style="padding:1.6mm 2.8mm;">Garansi perbaikan kendala teknis/bug selama 30 hari kalender sejak tanggal website aktif.</td></tr>
+        <tr><td class="col-key" style="padding:1.6mm 2.8mm;">Kepemilikan Source Code</td><td style="padding:1.6mm 2.8mm;">Hak kepemilikan kode sumber website diserahkan penuh kepada Benan Island Resort setelah pelunasan.</td></tr>
+        <tr><td class="col-key" style="padding:1.6mm 2.8mm;">Skema Pembayaran</td><td style="padding:1.6mm 2.8mm;">Termin 1 (DP) 50% (Rp 3.000.000) saat persetujuan; Termin 2 (Pelunasan) 50% (Rp 3.000.000) sebelum launch.</td></tr>
+        <tr><td class="col-key" style="padding:1.6mm 2.8mm;">Masa Berlaku Penawaran</td><td style="padding:1.6mm 2.8mm;">Penawaran ini berlaku selama 30 hari kalender sejak diterbitkan (hingga 28 Januari 2027).</td></tr>
+      </tbody>
+    </table>
+
+    <div class="p-footer">
+      <span>Gendigital.id • https://gendigital.my.id</span>
+      <span class="pg-num">Halaman 9 dari 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN 10 — PENGEMBANGAN LANJUTAN & PROFIL GENDIGITAL.ID ==================== -->
+  <section class="page">
+    <div class="p-header">
+      <div class="brand-l">Gendigital.id <span>| SOLUSI APLIKASI DIGITAL</span></div>
+      <div class="doc-r">Proposal Website Company Profile — Benan Island Resort</div>
+    </div>
+
+    <div class="sec-kicker">08 • Pengembangan Lanjutan &amp; Profil Mitra</div>
+    <h2 class="sec-title">Opsi Fase Berikutnya &amp; Profil Gendigital.id</h2>
+
+    <h3 class="sub-h" style="margin-top:0;">A. Peluang Pengembangan Lanjutan (Di Luar Penawaran Awal)</h3>
+    <p style="font-size:9.3pt;">Apabila di kemudian hari operasional Benan Island Resort membutuhkan sistem yang lebih lanjut, website ini dapat dikembangkan bertahap tanpa membangun ulang dari awal:</p>
+
+    <table class="ed-table" style="font-size:8.8pt;">
+      <thead>
+        <tr><th style="width:32%;">Modul Lanjutan (Opsional)</th><th style="width:68%;">Fungsi Utama pada Fase Berikutnya</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="col-key">Online Booking System</td><td>Formulir pemesanan kamar dengan pencatatan data tamu dan kode referensi booking otomatis.</td></tr>
+        <tr><td class="col-key">Room Availability Management</td><td>Kalender ketersediaan kamar real-time untuk memantau unit kosong dan terisi.</td></tr>
+        <tr><td class="col-key">Payment Gateway Integration</td><td>Penerimaan pembayaran daring (Virtual Account, QRIS, kartu) untuk DP maupun pelunasan.</td></tr>
+        <tr><td class="col-key">Multilingual Website</td><td>Pilihan Bahasa Indonesia &amp; Bahasa Inggris untuk menjangkau wisatawan mancanegara.</td></tr>
+        <tr><td class="col-key">Customer Analytics</td><td>Pencatatan statistik kunjungan untuk memantau sumber trafik dan kamar paling diminati.</td></tr>
+        <tr><td class="col-key">Content Management System (CMS)</td><td>Panel admin agar staf resort dapat mengubah tarif, promo, dan foto secara mandiri.</td></tr>
+      </tbody>
+    </table>
+
+    <h3 class="sub-h">B. Tentang Gendigital.id</h3>
+    <div style="display:grid;grid-template-columns:46mm 1fr;gap:5mm;align-items:center;border:0.75pt solid var(--border);background:var(--surface);padding:4mm 5mm;">
+      <img src="assets/logo/gendigital-horizontal-light_transparant.png" alt="Logo Gendigital.id" style="width:42mm;height:auto;" />
+      <div style="font-size:9pt;color:var(--body);line-height:1.48;">
+        <strong style="color:var(--navy);">Gendigital.id — SOLUSI APLIKASI DIGITAL</strong><br />
+        Pengembang aplikasi digital, website, perangkat lunak bisnis, dan solusi teknologi terapan. Kami mengutamakan desain yang bersih, fungsionalitas sesuai kebutuhan operasional klien, serta komunikasi proyek yang transparan dari perencanaan hingga serah terima.
+      </div>
+    </div>
+
+    <div class="p-footer">
+      <span>Gendigital.id • https://gendigital.my.id</span>
+      <span class="pg-num">Halaman 10 dari 11</span>
+    </div>
+  </section>
+
+  <!-- ==================== HALAMAN 11 — PENUTUP, KONTAK & PERSETUJUAN ==================== -->
+  <section class="page">
+    <div class="p-header">
+      <div class="brand-l">Gendigital.id <span>| SOLUSI APLIKASI DIGITAL</span></div>
+      <div class="doc-r">Proposal Website Company Profile — Benan Island Resort</div>
+    </div>
+
+    <div class="sec-kicker">09 • Penutup &amp; Persetujuan</div>
+    <h2 class="sec-title">Langkah Selanjutnya &amp; Kontak Resmi</h2>
+    <p>Terima kasih atas waktu manajemen Benan Island Resort untuk meninjau proposal ini. Kami siap menjadwalkan diskusi singkat guna meninjau preview desain awal, mengonfirmasi data resmi resort, dan menyelaraskan jadwal pengerjaan.</p>
+
+    <div style="background:var(--navy);color:var(--white);padding:6mm 7mm;margin:4mm 0 6mm;border-bottom:3pt solid var(--cyan);text-align:center;">
+      <div class="h-font" style="color:var(--white);font-size:13.5pt;font-weight:700;font-style:italic;margin-bottom:1.5mm;">“Building Digital Presence, Creating Business Opportunities.”</div>
+      <div class="h-font" style="color:var(--cyan);font-size:8.5pt;font-weight:700;letter-spacing:0.12em;">GENDIGITAL.ID • SOLUSI APLIKASI DIGITAL</div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:46mm 1fr;gap:6mm;align-items:center;border:0.75pt solid var(--border);padding:5mm 6mm;margin-bottom:6mm;">
+      <div style="text-align:center;">
+        <img src="assets/logo/gendigital-logo-light_transparant.png" alt="Logo Vertikal Gendigital.id" style="width:30mm;height:auto;margin:0 auto;" />
+      </div>
+      <div style="font-size:9.3pt;line-height:1.65;color:var(--body);">
+        <div class="h-font" style="font-size:11pt;font-weight:700;color:var(--navy);margin-bottom:2mm;">Kontak Resmi Gendigital.id</div>
+        <div><strong style="color:var(--navy);">Website:</strong> https://gendigital.my.id</div>
+        <div><strong style="color:var(--navy);">Telegram:</strong> @gendigital_id (https://t.me/gendigital_id)</div>
+        <div><strong style="color:var(--navy);">Instagram:</strong> @gendigital_id (https://www.instagram.com/gendigital_id)</div>
+        <div><strong style="color:var(--navy);">TikTok:</strong> @gendigital.id</div>
+        <div><strong style="color:var(--navy);">Perwakilan (PIC):</strong> Sapar Hidayat. S — Founder / Technical Development</div>
+      </div>
+    </div>
+
+    <h3 class="sub-h" style="margin-top:2mm;">Lembar Persetujuan Penawaran</h3>
+    <div class="sig-grid">
+      <div class="sig-card">
+        <div class="sig-head" style="margin-bottom:3mm;">Diajukan Oleh — Gendigital.id</div>
+        <div style="display:flex;align-items:center;gap:4mm;margin-bottom:3mm;min-height:22mm;">
+          <img src="assets/signature/qr_signature_sapar.png" alt="QR Tanda Tangan Digital" style="width:20mm;height:20mm;border:0.5pt solid var(--border);padding:1mm;background:#FFF;flex-shrink:0;" />
+          <div style="font-size:7.6pt;color:var(--muted);line-height:1.45;">
+            <strong style="color:var(--navy);display:block;font-size:8pt;margin-bottom:0.8mm;">Ditandatangani Secara Elektronik</strong>
+            Pindai QR Code untuk melihat kartu pengesahan tanda tangan digital resmi Gendigital.id.
+          </div>
+        </div>
+        <div class="sig-meta">
+          <strong>Nama:</strong> Sapar Hidayat. S<br />
+          <strong>Jabatan:</strong> Founder / Technical Development<br />
+          <strong>Tanggal:</strong> 29 Desember 2026
+        </div>
+      </div>
+      <div class="sig-card">
+        <div class="sig-head" style="margin-bottom:3mm;">Disetujui Oleh — Benan Island Resort</div>
+        <div style="min-height:22mm;margin-bottom:3mm;display:flex;align-items:flex-end;">
+          <span style="font-size:7.5pt;font-style:italic;color:var(--muted);">Tanda Tangan &amp; Stempel Perusahaan</span>
+        </div>
+        <div class="sig-meta">
+          <strong>Nama:</strong> .....................................................<br />
+          <strong>Jabatan:</strong> .....................................................<br />
+          <strong>Tanggal:</strong> ........ / ........ / 2026
+        </div>
+      </div>
+    </div>
+
+    <div class="p-footer">
+      <span>Gendigital.id • https://gendigital.my.id</span>
+      <span class="pg-num">Halaman 11 dari 11</span>
+    </div>
+  </section>
+
+</body>
+</html>
